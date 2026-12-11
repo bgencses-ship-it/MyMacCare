@@ -53,7 +53,7 @@ No Electron bloat, no background tracking, no paid subscriptions — just a fast
 
 ### Option 1 — Download Prebuilt `.dmg` (Recommended)
 
-1. Download **`MyMyMacCare-1.2.0.dmg`** from the [**Releases**](https://github.com/bgencses-ship-it/MyMacCare/releases/latest) page.
+1. Download **`MyMacCare-1.2.0.dmg`** from the [**Releases**](https://github.com/bgencses-ship-it/MyMacCare/releases/latest) page.
 2. Open the `.dmg` and drag **MyMacCare.app** into **Applications**.
 3. Launch **MyMacCare**.
 
@@ -98,7 +98,7 @@ MyMacCare/
 ├── build-app.sh                   # Release compiler + Retina .icns bundler
 ├── scripts/generate-icon.swift    # Procedural CoreGraphics macOS squircle icon generator
 └── Sources/MyMacCare/
-    ├── MyMyMacCareApp.swift           # App entry, MenuBarExtra & Dock accessory lifecycle
+    ├── MyMacCareApp.swift         # App entry, MenuBarExtra & Dock accessory lifecycle
     ├── Core/
     │   ├── AppStore.swift         # Central @MainActor state & Auto-Clean scheduler
     │   ├── FullDiskAccessHelper.swift
@@ -142,8 +142,10 @@ MyMacCare/
 
 ## Contributors
 
-- **Batuhan** ([@bgencses-ship-it](https://github.com/bgencses-ship-it)) — Creator & Maintainer
-- **Antigravity (Google DeepMind)** — AI Co-Author & SwiftUI / macOS Architecture
+| Contributor | Role |
+| :--- | :--- |
+| **Batuhan** ([@bgencses-ship-it](https://github.com/bgencses-ship-it)) | Creator, Owner &amp; Maintainer |
+| **Antigravity (Google DeepMind)** | AI Co-Author &amp; SwiftUI / macOS Architecture |
 
 ---
 
