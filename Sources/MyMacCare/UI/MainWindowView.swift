@@ -62,17 +62,21 @@ struct MainWindowView: View {
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text("MyMacCare")
-                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .font(.system(size: 14.5, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                     Text(store.t("Native macOS Paketi", "Native macOS Suite"))
-                        .font(.system(size: 10.5))
+                        .font(.system(size: 10))
                         .foregroundStyle(.white.opacity(0.58))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
                 }
 
-                Spacer()
+                Spacer(minLength: 4)
 
                 // Sleek TR / EN Toggle
-                HStack(spacing: 2) {
+                HStack(spacing: 1) {
                     ForEach(AppLanguage.allCases) { lang in
                         Button {
                             withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) {
@@ -80,15 +84,16 @@ struct MainWindowView: View {
                             }
                         } label: {
                             Text(lang.label)
-                                .font(.system(size: 9.5, weight: .bold))
+                                .font(.system(size: 9, weight: .bold))
                                 .foregroundStyle(store.language == lang ? .white : .white.opacity(0.55))
-                                .padding(.horizontal, 6)
+                                .padding(.horizontal, 5)
                                 .padding(.vertical, 3)
                                 .background(store.language == lang ? Color.white.opacity(0.22) : .clear, in: Capsule())
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                .fixedSize()
                 .padding(2)
                 .background(.white.opacity(0.08), in: Capsule())
             }

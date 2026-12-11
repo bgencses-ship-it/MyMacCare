@@ -91,6 +91,8 @@ struct MenuBarPopoverView: View {
                 Text("MyMacCare")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
                 if let h = store.health {
                     Text(store.t("\(h.hostname) · Çalışma \(h.uptimeHours) sa", "\(h.hostname) · Uptime \(h.uptimeHours)h"))
                         .font(.system(size: 10.5))
