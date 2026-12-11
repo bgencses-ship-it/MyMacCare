@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "MacCare",
+    name: "MyMacCare",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "MacCare", targets: ["MacCare"])
+        .executable(name: "MyMacCare", targets: ["MyMacCare"])
     ],
     targets: [
         .executableTarget(
-            name: "MacCare",
-            path: "Sources/MacCare",
+            name: "MyMacCare",
+            path: "Sources/MyMacCare",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("SwiftUI"),

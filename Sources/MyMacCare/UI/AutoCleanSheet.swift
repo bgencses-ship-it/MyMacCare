@@ -95,7 +95,7 @@ struct AutoCleanSheet: View {
                 set: { store.setLaunchAtLogin($0) }
             )) {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(store.t("Oturum Açıldığında MacCare'i Başlat", "Launch MacCare at Login"))
+                    Text(store.t("Oturum Açıldığında MyMacCare'i Başlat", "Launch MyMacCare at Login"))
                         .font(.system(size: 13, weight: .semibold))
                     Text(store.t(
                         "Bilgisayar yeniden başladığında menü çubuğu ve otomatik temizleyici aktif kalır.",

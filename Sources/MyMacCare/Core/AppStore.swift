@@ -514,7 +514,7 @@ final class AppStore: ObservableObject {
     private func postAutoCleanNotification(items: Int, bytes: UInt64) {
         guard Bundle.main.bundleIdentifier != nil else { return }
         let content = UNMutableNotificationContent()
-        content.title = "MacCare Auto-Clean Complete"
+        content.title = "MyMacCare Auto-Clean Complete"
         content.body = "Cleaned \(items) item(s) and freed \(ByteFormat.string(bytes))."
         content.sound = .default
         let req = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)

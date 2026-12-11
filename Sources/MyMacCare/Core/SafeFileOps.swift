@@ -140,12 +140,15 @@ enum SafeFileOps {
     }
 
     /// Permanently deletes validated user paths using FileManager.removeItem (bypasses ~/.Trash).
+    /// Falls back to a single native macOS administrator authorization prompt (Touch ID / password)
+    /// when deleting root-owned bundles such as Mac App Store apps in /Applications.
     static func permanentlyDeleteItems(_ paths: [String], dryRun: Bool) -> TrashOperationReport {
         let fm = FileManager.default
         var succeeded = 0
         var failed = 0
         var freed: UInt64 = 0
         var messages: [String] = []
+        var adminRetryTargets: [(path: String, bytes: UInt64, name: String)] = []
 
         for raw in paths {
             let check = validateTrashTarget(raw)
@@ -171,8 +174,26 @@ enum SafeFileOps {
                 succeeded += 1
                 freed &+= measured.bytes
             } catch {
-                failed += 1
-                messages.append("\(url.lastPathComponent): \(error.localizedDescription)")
+                if isPermissionError(error) {
+                    adminRetryTargets.append((check.resolved, measured.bytes, url.lastPathComponent))
+                } else {
+                    failed += 1
+                    messages.append("\(url.lastPathComponent): \(error.localizedDescription)")
+                }
+            }
+        }
+
+        if !adminRetryTargets.isEmpty {
+            let adminResult = deleteWithAdministratorPrivileges(adminRetryTargets.map(\.path))
+            for target in adminRetryTargets {
+                if !fm.fileExists(atPath: target.path) {
+                    succeeded += 1
+                    freed &+= target.bytes
+                } else {
+                    failed += 1
+                    let detail = adminResult.errorMessage ?? "Administrator permission required"
+                    messages.append("\(target.name): \(detail)")
+                }
             }
         }
 
@@ -183,6 +204,68 @@ enum SafeFileOps {
             freedBytes: freed,
             messages: messages
         )
+    }
+
+    private static func isPermissionError(_ error: Error) -> Bool {
+        let nsError = error as NSError
+        if nsError.domain == NSCocoaErrorDomain {
+            let codes: Set<Int> = [
+                NSFileWriteNoPermissionError,
+                NSFileReadNoPermissionError
+            ]
+            if codes.contains(nsError.code) {
+                return true
+            }
+        }
+        if nsError.domain == NSPOSIXErrorDomain,
+           nsError.code == Int(EACCES) || nsError.code == Int(EPERM) {
+            return true
+        }
+        if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
+            return isPermissionError(underlying)
+        }
+        return false
+    }
+
+    /// Prompts the user once via macOS native Touch ID / admin password dialog to remove
+    /// already-validated root-owned targets (e.g. Mac App Store apps in /Applications).
+    private static func deleteWithAdministratorPrivileges(_ validatedPaths: [String]) -> (ok: Bool, errorMessage: String?) {
+        let safePaths = validatedPaths.filter {
+            !$0.isEmpty && !$0.contains("\0") && !$0.contains("\n") && validateTrashTarget($0).ok
+        }
+        guard !safePaths.isEmpty else { return (false, "No valid targets") }
+
+        let escapedArgs = safePaths.map { path -> String in
+            "'" + path.replacingOccurrences(of: "'", with: "'\\''") + "'"
+        }.joined(separator: " ")
+
+        let shellCmd = "/bin/rm -rf -- \(escapedArgs)"
+        let appleScriptEscaped = shellCmd
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+
+        let script = "do shell script \"\(appleScriptEscaped)\" with administrator privileges"
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = ["-e", script]
+
+        let stderrPipe = Pipe()
+        process.standardError = stderrPipe
+        process.standardOutput = Pipe()
+
+        do {
+            try process.run()
+            process.waitUntilExit()
+            if process.terminationStatus == 0 {
+                return (true, nil)
+            }
+            let errData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
+            let errText = String(data: errData, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return (false, errText?.isEmpty == false ? errText : "Authorization cancelled or failed")
+        } catch {
+            return (false, error.localizedDescription)
+        }
     }
 
     /// Removes ONLY the local downloaded copy of iCloud Drive files (keeps the file safely in iCloud).

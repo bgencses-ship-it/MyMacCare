@@ -1,8 +1,8 @@
 import SwiftUI
 import AppKit
 
-final class MacCareAppDelegate: NSObject, NSApplicationDelegate {
-    static weak var shared: MacCareAppDelegate?
+final class MyMyMyMacCareAppDelegate: NSObject, NSApplicationDelegate {
+    static weak var shared: MyMyMyMacCareAppDelegate?
     var openMainWindowHandler: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -67,12 +67,12 @@ final class MacCareAppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct MacCareApp: App {
-    @NSApplicationDelegateAdaptor(MacCareAppDelegate.self) private var appDelegate
+struct MyMyMacCareApp: App {
+    @NSApplicationDelegateAdaptor(MyMyMyMacCareAppDelegate.self) private var appDelegate
     @StateObject private var store = AppStore()
 
     var body: some Scene {
-        WindowGroup("MacCare", id: "main") {
+        WindowGroup("MyMacCare", id: "main") {
             MainWindowView()
                 .environmentObject(store)
                 .frame(minWidth: 960, minHeight: 620)
@@ -89,7 +89,7 @@ struct MacCareApp: App {
                 .environmentObject(store)
         } label: {
             Label {
-                Text("MacCare")
+                Text("MyMacCare")
             } icon: {
                 Image(systemName: "sparkles")
             }

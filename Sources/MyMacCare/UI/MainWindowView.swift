@@ -20,7 +20,7 @@ struct MainWindowView: View {
             }
         }
         .onAppear {
-            MacCareAppDelegate.shared?.openMainWindowHandler = { [openWindow] in
+            MyMyMyMacCareAppDelegate.shared?.openMainWindowHandler = { [openWindow] in
                 openWindow(id: "main")
             }
         }
@@ -61,7 +61,7 @@ struct MainWindowView: View {
                 .shadow(color: Color.pink.opacity(0.4), radius: 10, y: 3)
 
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("MacCare")
+                    Text("MyMacCare")
                         .font(.system(size: 15, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                     Text(store.t("Native macOS Paketi", "Native macOS Suite"))
@@ -463,8 +463,8 @@ struct FullDiskAccessSheet: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 stepRow(number: "1", text: store.t("Aşağıdaki \"Tam Disk Erişimi Ayarlarını Aç\" butonuna tıklayın.", "Click \"Open Full Disk Access Settings\" below."))
-                stepRow(number: "2", text: store.t("MacCare anahtarını açın (listede yoksa \"+\" ile MacCare.app'i ekleyin).", "Enable the toggle next to MacCare (or click \"+\" and select MacCare.app)."))
-                stepRow(number: "3", text: store.t("İznin geçerli olması için macOS uygulamayı yeniden başlatmak isteyebilir.", "macOS may ask to Quit & Reopen MacCare to apply the permission."))
+                stepRow(number: "2", text: store.t("MyMacCare anahtarını açın (listede yoksa \"+\" ile MyMacCare.app'i ekleyin).", "Enable the toggle next to MyMacCare (or click \"+\" and select MyMacCare.app)."))
+                stepRow(number: "3", text: store.t("İznin geçerli olması için macOS uygulamayı yeniden başlatmak isteyebilir.", "macOS may ask to Quit & Reopen MyMacCare to apply the permission."))
             }
             .padding(14)
             .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -481,7 +481,7 @@ struct FullDiskAccessSheet: View {
                 Button {
                     FullDiskAccessHelper.revealAppBundleInFinder()
                 } label: {
-                    Label(store.t("MacCare.app'i Göster", "Reveal MacCare.app"), systemImage: "folder")
+                    Label(store.t("MyMacCare.app'i Göster", "Reveal MyMacCare.app"), systemImage: "folder")
                 }
                 .buttonStyle(.bordered)
             }

@@ -62,7 +62,7 @@ struct MenuBarPopoverView: View {
         .preferredColorScheme(.dark)
         .onAppear {
             store.refreshHealth()
-            MacCareAppDelegate.shared?.openMainWindowHandler = { [openWindow] in
+            MyMyMyMacCareAppDelegate.shared?.openMainWindowHandler = { [openWindow] in
                 openWindow(id: "main")
             }
         }
@@ -88,7 +88,7 @@ struct MenuBarPopoverView: View {
             .shadow(color: Color.pink.opacity(0.4), radius: 8, y: 2)
 
             VStack(alignment: .leading, spacing: 1) {
-                Text("MacCare")
+                Text("MyMacCare")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(.white)
                 if let h = store.health {
@@ -387,7 +387,7 @@ struct MenuBarPopoverView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "macwindow")
                         .font(.system(size: 11.5, weight: .semibold))
-                    Text(store.t("MacCare'i Aç", "Open MacCare"))
+                    Text(store.t("MyMacCare'i Aç", "Open MyMacCare"))
                         .font(.system(size: 12.5, weight: .semibold))
                 }
                 .foregroundStyle(.white)
@@ -427,7 +427,7 @@ struct MenuBarPopoverView: View {
                     .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
             .buttonStyle(.plain)
-            .help(store.t("MacCare'den Çık", "Quit MacCare"))
+            .help(store.t("MyMacCare'den Çık", "Quit MyMacCare"))
         }
     }
 
@@ -499,7 +499,7 @@ struct MenuBarPopoverView: View {
 
     private func openModule(_ module: CareModule) {
         store.selectedModule = module
-        MacCareAppDelegate.shared?.showInDockAndActivate()
+        MyMyMyMacCareAppDelegate.shared?.showInDockAndActivate()
         openWindow(id: "main")
         DispatchQueue.main.async {
             NSApp.activate(ignoringOtherApps: true)

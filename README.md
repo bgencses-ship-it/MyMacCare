@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/hero.jpg" alt="MacCare — Native macOS Maintenance, iCloud Cleanup & Live System Monitor" width="100%" />
+  <img src="assets/hero.jpg" alt="MyMacCare — Native macOS Maintenance, iCloud Cleanup & Live System Monitor" width="100%" />
 </p>
 
-<h1 align="center">MacCare</h1>
+<h1 align="center">MyMacCare</h1>
 
 <p align="center">
   <strong>A fast, free, open-source, 100% native SwiftUI macOS maintenance, iCloud cleanup, and live system monitor suite.</strong><br/>
@@ -21,12 +21,12 @@
 
 ## Overview
 
-**MacCare** is a lightweight, transparent, native macOS maintenance and monitoring application built purely with Apple system frameworks (`SwiftUI`, `AppKit`, `Darwin/Mach`, `IOKit`, `CryptoKit`, `ServiceManagement`, `UserNotifications`).
+**MyMacCare** is a lightweight, transparent, native macOS maintenance and monitoring application built purely with Apple system frameworks (`SwiftUI`, `AppKit`, `Darwin/Mach`, `IOKit`, `CryptoKit`, `ServiceManagement`, `UserNotifications`).
 
 No Electron bloat, no background tracking, no paid subscriptions — just a fast Liquid Glass macOS utility you can inspect, trust, and compile yourself in seconds.
 
 <p align="center">
-  <img src="assets/features.jpg" alt="MacCare Feature Showcase: Space Lens, iCloud Drive Cleanup, Performance & RAM, Protection & Auto-Clean" width="100%" />
+  <img src="assets/features.jpg" alt="MyMacCare Feature Showcase: Space Lens, iCloud Drive Cleanup, Performance & RAM, Protection & Auto-Clean" width="100%" />
 </p>
 
 ---
@@ -43,7 +43,7 @@ No Electron bloat, no background tracking, no paid subscriptions — just a fast
 | **Performance, RAM & Live Monitor** | Native Darwin/Mach & IOKit telemetry: animated circular gauges for **CPU, RAM, Disk, Battery**, live **CPU Sparkline**, live **Network ↓/↑ throughput** (`getifaddrs`), top CPU/RAM processes, plus 1-click **Free Up RAM** and optional **Deep Purge (Admin)**. |
 | **Protection & Persistence Audit** | Audits `LaunchAgents`, `LaunchDaemons`, `/Library/PrivilegedHelperTools`, and `crontab` with `codesign` Authority, `TeamIdentifier`, and **Hardened Runtime** verification — plus a static YARA-style regex & `CryptoKit.SHA256` file scanner. |
 | **Applications & Leftovers** | Lists installed apps with real native macOS icons, maps associated `~/Library/*` support/cache/preference files, and detects probable orphaned leftovers. |
-| **Native Menu Bar Widget** | Translucent dark Menu Bar popover (`MenuBarExtra`) with 2×3 glass monitor cards, 1-click **Free Up RAM**, live network speed, CPU sparkline, and Top Consumers. Closing the main window hides MacCare from the Dock while keeping the Menu Bar active. |
+| **Native Menu Bar Widget** | Translucent dark Menu Bar popover (`MenuBarExtra`) with 2×3 glass monitor cards, 1-click **Free Up RAM**, live network speed, CPU sparkline, and Top Consumers. Closing the main window hides MyMacCare from the Dock while keeping the Menu Bar active. |
 | **Background Auto-Clean** | Configurable scheduled cleanup (`6h`, `Daily`, `3 Days`, `Weekly`) for safe caches/logs, optional **Launch at Login** (`SMAppService`), macOS completion notifications, and run history. |
 | **Live TR / EN Localization** | Switch seamlessly between **Türkçe** and **English** at runtime from the sidebar — no restart required. |
 
@@ -53,17 +53,17 @@ No Electron bloat, no background tracking, no paid subscriptions — just a fast
 
 ### Option 1 — Download Prebuilt `.dmg` (Recommended)
 
-1. Download **`MacCare-1.1.0.dmg`** from the [**Releases**](https://github.com/bgencses-ship-it/MacCare/releases/latest) page.
-2. Open the `.dmg` and drag **MacCare.app** into **Applications**.
-3. Launch **MacCare**.
+1. Download **`MyMyMacCare-1.2.0.dmg`** from the [**Releases**](https://github.com/bgencses-ship-it/MyMacCare/releases/latest) page.
+2. Open the `.dmg` and drag **MyMacCare.app** into **Applications**.
+3. Launch **MyMacCare**.
 
-> **macOS Gatekeeper Note:** Because MacCare is a free, community open-source app signed locally without a paid Apple Developer ID notarization certificate, macOS may show *"MacCare cannot be verified"* on first launch.
+> **macOS Gatekeeper Note:** Because MyMacCare is a free, community open-source app signed locally without a paid Apple Developer ID notarization certificate, macOS may show *"MyMacCare cannot be verified"* on first launch.
 >
 > To open it safely:
 > - Go to **System Settings → Privacy & Security → Open Anyway**, **or**
 > - Run:
 >   ```bash
->   xattr -dr com.apple.quarantine /Applications/MacCare.app
+>   xattr -dr com.apple.quarantine /Applications/MyMacCare.app
 >   ```
 > - Or build directly from source below (takes ~15 seconds).
 
@@ -72,18 +72,18 @@ No Electron bloat, no background tracking, no paid subscriptions — just a fast
 Requires macOS 14+ and Xcode Command Line Tools (`swift`).
 
 ```bash
-git clone https://github.com/bgencses-ship-it/MacCare.git
-cd MacCare
+git clone https://github.com/bgencses-ship-it/MyMacCare.git
+cd MyMacCare
 ./build-app.sh
-cp -R dist/MacCare.app /Applications/
-open /Applications/MacCare.app
+cp -R dist/MyMacCare.app /Applications/
+open /Applications/MyMacCare.app
 ```
 
 ---
 
 ## Safety & Permissions
 
-- **Full Disk Access (Optional but Recommended):** macOS requires manual user approval in **System Settings → Privacy & Security → Full Disk Access** to scan protected directories (Trash, Mail, Safari, app containers). MacCare includes a built-in detector and one-click settings shortcut.
+- **Full Disk Access (Optional but Recommended):** macOS requires manual user approval in **System Settings → Privacy & Security → Full Disk Access** to scan protected directories (Trash, Mail, Safari, app containers). MyMacCare includes a built-in detector and one-click settings shortcut.
 - **Protected Roots:** System roots (`/`, `/System`, `/Library`, `/usr`, `/Applications/Utilities`, `$HOME`, `~/Desktop`, `~/Documents`, `~/Downloads`, `~/Library`, `~/.ssh`, `~/.gnupg`, and iCloud Drive root containers) are strictly protected from accidental deletion.
 - **Explicit Confirmation:** Every permanent delete displays the exact file paths and byte total before removing anything.
 - **100% Local & Private:** Zero analytics, zero crash telemetry, zero background network calls.
@@ -93,12 +93,12 @@ open /Applications/MacCare.app
 ## Project Architecture
 
 ```text
-MacCare/
+MyMacCare/
 ├── Package.swift                  # Zero-dependency SwiftPM manifest (macOS 14+)
 ├── build-app.sh                   # Release compiler + Retina .icns bundler
 ├── scripts/generate-icon.swift    # Procedural CoreGraphics macOS squircle icon generator
-└── Sources/MacCare/
-    ├── MacCareApp.swift           # App entry, MenuBarExtra & Dock accessory lifecycle
+└── Sources/MyMacCare/
+    ├── MyMyMacCareApp.swift           # App entry, MenuBarExtra & Dock accessory lifecycle
     ├── Core/
     │   ├── AppStore.swift         # Central @MainActor state & Auto-Clean scheduler
     │   ├── FullDiskAccessHelper.swift
@@ -133,7 +133,7 @@ MacCare/
 
 ## Türkçe Özet
 
-**MacCare**, tamamen native **SwiftUI + AppKit** ile geliştirilmiş, **ücretsiz, açık kaynaklı ve sıfır telemetrili** bir macOS bakım, iCloud temizleme ve canlı sistem izleme uygulamasıdır.
+**MyMacCare**, tamamen native **SwiftUI + AppKit** ile geliştirilmiş, **ücretsiz, açık kaynaklı ve sıfır telemetrili** bir macOS bakım, iCloud temizleme ve canlı sistem izleme uygulamasıdır.
 
 - **Akıllı Bakım**, **Sistem Temizliği**, **iCloud Drive Temizliği** (yerel kopyayı silip dosyayı iCloud'da saklama), **Büyük ve Eski Dosyalar**, **Alan Merceği (Space Lens)**, **RAM Boşaltma**, **Güvenlik/İmza Denetimi**, **Uygulama Kaldırıcı**, **Sağ Üst Menü Çubuğu** ve **Zamanlanmış Arka Plan Otomatik Temizliği** tek bir hafif uygulamada birleşir.
 - Uygulama içinden tek tıkla **Türkçe / İngilizce** arasında anlık geçiş yapabilirsiniz.
